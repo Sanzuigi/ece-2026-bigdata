@@ -1,0 +1,6 @@
+2026-10-05 21:33:21     331568 orders.csv
+2026-10-05 21:32:58       7351 users.csv
+3
+1 {"limits":{"cpu":"2","memory":"2500Mi"},"requests":{"cpu":"50m","memory":"200Mi"}}
+configmap/polaris-config unchanged
+Unable to connect to the server: net/http: TLS handshake timeout

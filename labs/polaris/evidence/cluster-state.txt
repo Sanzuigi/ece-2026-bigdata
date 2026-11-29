@@ -1,0 +1,23 @@
+Sun Nov 29 10:11:35 AM UTC 2026
+
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                            SELECTOR
+deployment.apps/hop-web   1/1     1            1           41h   hop          docker.io/apache/hop-web:2.19.0   app.kubernetes.io/name=hop-web
+deployment.apps/polaris   1/1     1            1           13d   polaris      apache/polaris:1.8.0              app.kubernetes.io/instance=polaris,app.kubernetes.io/name=polaris
+NAME                                     READY   AGE   CONTAINERS       IMAGES
+statefulset.apps/polaris-postgresql      1/1     13d   postgresql       registry-1.docker.io/bitnami/postgresql:latest
+NAME                           READY   STATUS      RESTARTS       AGE     IP           NODE         NOMINATED NODE   READINESS GATES
+pod/polaris-86cdf67647-j584d   1/1     Running     3 (3d9h ago)   5d23h   10.0.7.250   compute-02   <none>           <none>
+pod/polaris-postgresql-0       1/1     Running     3 (3d9h ago)   5d23h   10.0.7.157   compute-02   <none>           <none>
+NAME                            TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)             AGE   SELECTOR
+service/hop-web                 ClusterIP   10.97.151.103    <none>        8080/TCP            41h   app.kubernetes.io/name=hop-web
+service/polaris                 ClusterIP   10.104.145.154   <none>        8181/TCP            13d   app.kubernetes.io/instance=polaris,app.kubernetes.io/name=polaris
+service/polaris-mgmt            ClusterIP   None             <none>        8182/TCP            13d   app.kubernetes.io/instance=polaris,app.kubernetes.io/name=polaris
+service/polaris-postgresql      ClusterIP   10.104.24.146    <none>        5432/TCP            13d   app.kubernetes.io/component=primary,app.kubernetes.io/instance=polaris,app.kubernetes.io/name=postgresql
+service/polaris-postgresql-hl   ClusterIP   None             <none>        5432/TCP            13d   app.kubernetes.io/component=primary,app.kubernetes.io/instance=polaris,app.kubernetes.io/name=postgresql
+service/vscode-pyspark-543002   ClusterIP   None             <none>        8080/TCP,4040/TCP   50d   app.kubernetes.io/instance=vscode-pyspark-543002,app.kubernetes.io/name=vscode-pyspark
+NAME                                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/data-polaris-postgresql-0   Bound    pvc-dd228e4b-8d61-465a-b87e-88d499f46242   1Gi        RWO            ceph-block     <unset>                 12d   Filesystem
+NAME                                                      CLASS   HOSTS                                                 ADDRESS          PORTS     AGE
+
+polaris-86cdf67647-j584d restarts=3 last={"terminated":{"containerID":"containerd://a1f1636121f8473c0b31e2f8c562116925a561fa727af3b93ede6c1f25d596f1","exitCode":255,"finishedAt":"2026-11-26T00:44:10Z","reason":"Unknown","startedAt":"2026-11-25T01:44:07Z"}}
+polaris-postgresql-0 restarts=3 last={"terminated":{"containerID":"containerd://78597587486284388e808c18dc5d0dc89553f119644ded4b4810360b61885df6","exitCode":255,"finishedAt":"2026-11-26T00:44:10Z","reason":"Unknown","startedAt":"2026-11-25T01:43:30Z"}}

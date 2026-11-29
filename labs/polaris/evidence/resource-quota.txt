@@ -1,0 +1,10 @@
+Name:             onyxia-quota
+Namespace:        user-r-homsi-ece
+Resource          Used    Hard
+--------          ----    ----
+count/pods        5       8
+limits.cpu        3750m   4
+limits.memory     4068Mi  4Gi
+requests.cpu      300m    1
+requests.memory   840Mi   1Gi
+requests.storage  12Gi    20Gi
