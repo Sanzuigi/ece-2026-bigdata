@@ -1,0 +1,27 @@
+$ docker exec -w /usr/local/tomcat/webapps/ROOT hop-web ./hop-run.sh -j hop-project -e hop-project-development -r local -f /home/hop/hop-project/pipelines/silver-orders.hpl -p 'DATA_ROOT=${PROJECT_HOME}/data' -l Basic
+2026/11/29 10:44:23 - HopRun - Referencing environment 'hop-project-development' for project hop-project' in Development
+2026/11/29 10:44:23 - HopRun - Enabling project 'hop-project'
+2026/11/29 10:44:23 - HopRun - Two-way password encoder initialized with plugin ID 'Hop' for project 'hop-project'
+2026/11/29 10:44:23 - HopRun - Starting pipeline: /home/hop/hop-project/pipelines/silver-orders.hpl
+2026/11/29 10:44:23 - silver-orders - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/11/29 10:44:23 - silver-orders - Execution started for pipeline [silver-orders]
+2026/11/29 10:44:23 - Text file input.0 - Opening file: file:///home/hop/hop-project/data/bronze/orders.csv
+2026/11/29 10:44:23 - Get file names.0 - Finished processing (I=0, O=0, R=0, W=1, U=0, E=0)
+2026/11/29 10:44:23 - Text file input.0 - Finished processing (I=2830, O=0, R=0, W=2829, U=1, E=0)
+2026/11/29 10:44:23 - String cut.0 - Finished processing (I=0, O=0, R=2829, W=2829, U=0, E=0)
+2026/11/29 10:44:23 - String operations.0 - Finished processing (I=0, O=0, R=2829, W=2829, U=0, E=0)
+2026/11/29 10:44:23 - Select values.0 - Finished processing (I=0, O=0, R=2829, W=2829, U=0, E=0)
+2026/11/29 10:44:24 - Parquet file input.0 - Finished processing (I=50, O=0, R=1, W=50, U=0, E=0)
+2026/11/29 10:44:24 - Stream lookup.0 - Finished processing (I=0, O=0, R=2879, W=2829, U=0, E=0)
+2026/11/29 10:44:24 - Filter rows.0 - Finished processing (I=0, O=0, R=2829, W=2829, U=0, E=0)
+2026/11/29 10:44:24 - Sort rows.0 - Finished processing (I=0, O=0, R=2829, W=2829, U=0, E=0)
+2026/11/29 10:44:24 - Unique rows.0 - Finished processing (I=0, O=0, R=2829, W=2829, U=0, E=0)
+2026/11/29 10:44:24 - Parquet file output.0 - Finished processing (I=0, O=2829, R=2829, W=2829, U=0, E=0)
+2026/11/29 10:44:24 - silver-orders - Pipeline duration : 1.403 seconds [  1.403" ]
+HopRun exit.
+2026/11/29 10:44:24 - silver-orders - Execution finished on a local pipeline engine with run configuration 'local'
+
+$ docker cp 'hop-web:/home/hop/hop-project/data/silver' ./hop-project/data
+$ find ./hop-project/data/silver -type f
+./hop-project/data/silver/hop/orders-00-0001.parquet
+./hop-project/data/silver/hop/users-00-0001.parquet
