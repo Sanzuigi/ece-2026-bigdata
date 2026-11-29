@@ -1,0 +1,15 @@
+$ duckdb -init init.sql -c "SELECT count(*) AS users, count(city) AS with_city ..."
+[00m┌───────┬───────────┐
+│ users │ with_city │
+│ int64 │   int64   │
+├───────┼───────────┤
+│    50 │        44 │
+└───────┴───────────┘
+
+$ duckdb -init init.sql -c "SELECT count(*) AS orders, sum(quantity) AS units, min(ordered_at), max(ordered_at) ..."
+[00m┌────────┬────────┬────────────────────────────┬────────────────────────────┐
+│ orders │ units  │        first_order         │         last_order         │
+│ int64  │ int128 │  timestamp with time zone  │  timestamp with time zone  │
+├────────┼────────┼────────────────────────────┼────────────────────────────┤
+│   2829 │   8615 │ 2020-01-01 00:02:17.891+00 │ 2020-04-27 20:12:06.167+00 │
+└────────┴────────┴────────────────────────────┴────────────────────────────┘

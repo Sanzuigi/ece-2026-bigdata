@@ -1,0 +1,7 @@
+$ aws s3 --profile default ls s3://$LAB_BUCKET_NAME/silver/hop/
+2026-11-29 08:47:56          0 
+2026-11-29 10:50:06     122886 orders-00-0001.parquet
+2026-11-29 10:49:49       9299 users-00-0001.parquet
+
+$ aws s3 --profile default ls s3://$LAB_BUCKET_NAME/quarantine/
+(no quarantine object: every row passed the filters)

@@ -1,0 +1,8 @@
+{
+  "name" : "onyxia",
+  "description" : "",
+  "region" : "us-east-1",
+  "authenticationType" : "DEFAULT",
+  "endpoint" : "https://${AWS_S3_ENDPOINT}",
+  "pathStyleAccess" : true
+}

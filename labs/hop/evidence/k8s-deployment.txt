@@ -1,0 +1,18 @@
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/hop-web   1/1     1            1           42h
+
+NAME                           READY   STATUS    RESTARTS   AGE
+pod/hop-web-7685c75ff5-pxq6q   1/1     Running   0          14m
+service/hop-web                 ClusterIP   10.97.151.103    <none>        8080/TCP            42h
+ingress.networking.k8s.io/hop-web-user-r-homsi-ece        nginx   hop-web-user-r-homsi-ece.lab.adm.adaltas.cloud        10.109.173.255   80, 443   42h
+persistentvolumeclaim/hop-web-data                Bound    pvc-d300a014-aa2c-48b3-a0aa-8193f30cab10   1Gi        RWO            ceph-block     <unset>                 42h
+
+docker.io/apache/hop-web:2.19.0 {"limits":{"cpu":"2","memory":"2000Mi"},"requests":{"cpu":"100m","memory":"512Mi"}}
+
+--------          ----    ----
+count/pods        2       8
+limits.cpu        4       4
+limits.memory     4000Mi  4Gi
+requests.cpu      150m    1
+requests.memory   712Mi   1Gi
+requests.storage  12Gi    20Gi

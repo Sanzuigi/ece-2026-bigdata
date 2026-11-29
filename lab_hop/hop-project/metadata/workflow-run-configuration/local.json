@@ -1,10 +1,10 @@
 {
-  "engineRunConfiguration": {
-    "Local": {
-      "safe_mode": false
+  "engineRunConfiguration" : {
+    "Local" : {
+      "safe_mode" : false
     }
   },
-  "name": "local",
-  "description": "",
-  "defaultSelection": true
+  "name" : "local",
+  "description" : "",
+  "defaultSelection" : true
 }
