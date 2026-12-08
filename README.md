@@ -2,7 +2,7 @@
 
 Roy Homsi, ECE Paris
 
-This project contains my work for the uv, S3, DuckDB, dbt, Spark RDD, Spark DataFrame, Iceberg and Hop labs. I generated fictional users and orders in Python, uploaded them to the bronze layer in S3, then used DuckDB to query the data and compare CSV with Parquet. The dbt and Spark projects build and validate the silver layer, with Parquet exports and Iceberg tables.
+This project contains my work for the uv, S3, DuckDB, dbt, Spark RDD, Spark DataFrame, Iceberg, Hop and Polaris labs. I generated fictional users and orders in Python, uploaded them to the bronze layer in S3, then used DuckDB to query the data and compare CSV with Parquet. The dbt and Spark projects build and validate the silver layer, with Parquet exports and Iceberg tables.
 
 ## Labs
 
@@ -14,6 +14,7 @@ This project contains my work for the uv, S3, DuckDB, dbt, Spark RDD, Spark Data
 - [Spark DataFrame: silver, Parquet, Iceberg and exercises](labs/lab-06-spark-dataframe.md)
 - [Iceberg: snapshots, time travel and schema evolution](labs/lab-07-iceberg.md)
 - [Hop: bronze to silver in a container and on Kubernetes](labs/lab-08-hop.md)
+- [Polaris: REST catalog, registration and access control on the Iceberg tables](labs/lab-09-polaris.md)
 
 ## Usage
 
@@ -58,3 +59,5 @@ uv run dbt docs generate --static
 The static documentation was generated at `lab_medallion/target/static_index.html`. Model files, tests and reference provenance are in [lab_medallion](lab_medallion/), with the execution results in [labs/dbt/evidence](labs/dbt/evidence/). The final build passed 25 resources and returned one warning for the synthetic ZIP/state combinations, with birthdate validation passing after the cleaning exercise.
 
 I completed the Spark labs with the installation supplied by Onyxia, using Spark 4.1.1, Scala 2.13, 4 CPU cores and 4,000 MiB of service memory. The [Spark sources](labs/spark/) contain the transformations and exercises in cells marked by `# %%`. The RDD lab used local copies of the bronze CSVs, while the DataFrame lab read S3 through the default AWS profile. The reports contain the answers and measured results. The Iceberg metadata is stored under `warehouse/`, as requested in the DataFrame lab, with the Parquet data kept in S3.
+
+For Polaris, I deployed the Helm chart in [polaris/deployment](polaris/deployment/) with `helm upgrade --install polaris polaris/deployment --wait`, then ran [polaris_lab.py](labs/polaris/polaris_lab.py) with `spark-submit`, once for each principal and part of the lab. The credentials of the principals are kept in `/home/onyxia/.polaris-credentials.env`, outside the repository.
