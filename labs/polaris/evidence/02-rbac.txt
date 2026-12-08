@@ -1,0 +1,175 @@
+$ curl -s "$API/catalogs"
+{
+  "catalogs": [
+    {
+      "type": "INTERNAL",
+      "name": "user-r-homsi-ece",
+      "properties": {
+        "default-base-location": "s3://user-r-homsi-ece/warehouse/"
+      },
+      "storageConfigInfo": {
+        "allowedKmsKeys": [],
+        "encryptionKeys": [],
+        "decryptionKeys": [],
+        "region": "us-east-1",
+        "endpoint": "https://s3.seaweedfs.adm.adaltas.cloud",
+        "stsUnavailable": true,
+        "endpointInternal": "https://s3.seaweedfs.adm.adaltas.cloud",
+        "pathStyleAccess": true,
+        "storageType": "S3",
+        "allowedLocations": [
+          "s3://user-r-homsi-ece/warehouse/"
+        ]
+      }
+    }
+  ]
+}
+
+$ curl -s "$API/principals"
+{
+  "principals": [
+    {
+      "name": "root",
+      "properties": {}
+    },
+    {
+      "name": "silver_analyst",
+      "properties": {}
+    },
+    {
+      "name": "dev",
+      "properties": {}
+    },
+    {
+      "name": "analyst",
+      "properties": {}
+    }
+  ]
+}
+
+$ curl -s "$API/principal-roles"
+{
+  "roles": [
+    {
+      "name": "service_admin",
+      "federated": false,
+      "properties": {}
+    },
+    {
+      "name": "silver_analyst_role",
+      "federated": false,
+      "properties": {}
+    },
+    {
+      "name": "data_engineer",
+      "federated": false,
+      "properties": {}
+    },
+    {
+      "name": "data_analyst",
+      "federated": false,
+      "properties": {}
+    }
+  ]
+}
+
+$ curl -s "$API/catalogs/user-r-homsi-ece/catalog-roles"
+{
+  "roles": [
+    {
+      "name": "catalog_admin",
+      "properties": {}
+    },
+    {
+      "name": "catalog_contributor",
+      "properties": {}
+    },
+    {
+      "name": "catalog_reader",
+      "properties": {}
+    },
+    {
+      "name": "silver_reader",
+      "properties": {}
+    }
+  ]
+}
+
+$ curl -s "$API/catalogs/user-r-homsi-ece/catalog-roles/catalog_contributor/grants"
+{
+  "grants": [
+    {
+      "privilege": "CATALOG_MANAGE_ACCESS",
+      "type": "catalog"
+    },
+    {
+      "privilege": "CATALOG_MANAGE_METADATA",
+      "type": "catalog"
+    },
+    {
+      "privilege": "CATALOG_MANAGE_CONTENT",
+      "type": "catalog"
+    }
+  ]
+}
+
+$ curl -s "$API/catalogs/user-r-homsi-ece/catalog-roles/catalog_reader/grants"
+{
+  "grants": [
+    {
+      "privilege": "TABLE_READ_DATA",
+      "type": "catalog"
+    },
+    {
+      "privilege": "TABLE_READ_PROPERTIES",
+      "type": "catalog"
+    },
+    {
+      "privilege": "CATALOG_READ_PROPERTIES",
+      "type": "catalog"
+    }
+  ]
+}
+
+$ curl -s "$API/principals/dev/principal-roles"
+{
+  "roles": [
+    {
+      "name": "data_engineer",
+      "federated": false,
+      "properties": {}
+    }
+  ]
+}
+
+$ curl -s "$API/principals/analyst/principal-roles"
+{
+  "roles": [
+    {
+      "name": "data_analyst",
+      "federated": false,
+      "properties": {}
+    }
+  ]
+}
+
+$ curl -s "$API/principal-roles/data_engineer/catalog-roles/user-r-homsi-ece"
+{
+  "roles": [
+    {
+      "name": "catalog_contributor",
+      "properties": {}
+    }
+  ]
+}
+
+$ curl -s "$API/principal-roles/data_analyst/catalog-roles/user-r-homsi-ece"
+{
+  "roles": [
+    {
+      "name": "catalog_reader",
+      "properties": {}
+    }
+  ]
+}
+

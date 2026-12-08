@@ -1,0 +1,95 @@
+Polaris principal: dev
+Step: create
+S3 connector: org.apache.hadoop.fs.s3a.S3AFileSystem
+
+> SHOW TABLES IN polaris.silver
++---------+---------+-----------+
+|namespace|tableName|isTemporary|
++---------+---------+-----------+
+|   silver|   orders|      false|
++---------+---------+-----------+
+
+
+> SELECT snapshot_id, operation, committed_at FROM polaris.silver.orders.snapshots
++-------------------+---------+-----------------------+
+|snapshot_id        |operation|committed_at           |
++-------------------+---------+-----------------------+
+|1752134345965458086|overwrite|2026-10-26 16:27:31.185|
+|8379743578759389038|append   |2026-10-26 16:27:37.684|
++-------------------+---------+-----------------------+
+
+
+> SELECT count(*) AS users FROM polaris.silver.users
++-----+
+|users|
++-----+
+|   50|
++-----+
+
+19 objects under warehouse/silver/
+warehouse/silver/orders/data/00000-140-2e04d4e9-6afc-4644-b0f6-28b68318707c-0-00001.parquet
+warehouse/silver/orders/data/00000-170-9f65304e-1a07-41e5-a5d1-0bcec60f1788-0-00001.parquet
+warehouse/silver/orders/metadata/db0d55f4-ce66-4859-a8e1-d1cd30c4b9ed-m0.avro
+warehouse/silver/orders/metadata/e7a1e918-5d71-44e7-a621-ecd1547960ae-m0.avro
+warehouse/silver/orders/metadata/snap-1752134345965458086-1-e7a1e918-5d71-44e7-a621-ecd1547960ae.avro
+warehouse/silver/orders/metadata/snap-8379743578759389038-1-db0d55f4-ce66-4859-a8e1-d1cd30c4b9ed.avro
+warehouse/silver/orders/metadata/v1.metadata.json
+warehouse/silver/orders/metadata/v2.metadata.json
+warehouse/silver/orders/metadata/v3.metadata.json
+warehouse/silver/orders/metadata/version-hint.text
+warehouse/silver/users/data/00000-1-59a6201e-aa07-4321-b703-309adb40bd11-0-00001.parquet
+warehouse/silver/users/data/00000-137-31d1aae1-6589-40c8-a7e5-a1692b87f8a9-0-00001.parquet
+warehouse/silver/users/metadata/00000-7f3323fc-d756-4570-b323-c5d42d06ce9d.metadata.json
+warehouse/silver/users/metadata/7284df04-e4a7-421e-966f-5d58a5793a3e-m0.avro
+warehouse/silver/users/metadata/cc688f74-6c31-4249-8b0c-375240759756-m0.avro
+warehouse/silver/users/metadata/snap-2511847925106453635-1-7284df04-e4a7-421e-966f-5d58a5793a3e.avro
+warehouse/silver/users/metadata/snap-8067420111286679264-1-cc688f74-6c31-4249-8b0c-375240759756.avro
+warehouse/silver/users/metadata/v1.metadata.json
+warehouse/silver/users/metadata/version-hint.text
+
+> ALTER TABLE polaris.silver.users ADD COLUMN country STRING
+++
+||
+++
+++
+
+
+> DESCRIBE polaris.silver.users
++-------------------+---------+-------+
+|           col_name|data_type|comment|
++-------------------+---------+-------+
+|            user_id|   string|   NULL|
+|           username|   string|   NULL|
+|               name|   string|   NULL|
+|                sex|   string|   NULL|
+|              email|   string|   NULL|
+|          birthdate|     date|   NULL|
+|             street|   string|   NULL|
+|               city|   string|   NULL|
+|              state|   string|   NULL|
+|           zip_code|   string|   NULL|
+|username_normalized|   string|   NULL|
+| birthdate_original|     date|   NULL|
+| birthdate_is_valid|  boolean|   NULL|
+|            country|   string|   NULL|
++-------------------+---------+-------+
+
+
+> SELECT file FROM polaris.silver.users.metadata_log_entries ORDER BY timestamp
++--------------------------------------------------------------------------------------------------------------+
+|file                                                                                                          |
++--------------------------------------------------------------------------------------------------------------+
+|s3://user-r-homsi-ece/warehouse/silver/users/metadata/00000-7f3323fc-d756-4570-b323-c5d42d06ce9d.metadata.json|
+|s3://user-r-homsi-ece/warehouse/silver/users/metadata/00001-ec756b96-7277-4777-b1e7-b84101cdffff.metadata.json|
++--------------------------------------------------------------------------------------------------------------+
+
+
+> SELECT file FROM polaris.silver.orders.metadata_log_entries ORDER BY timestamp
++------------------------------------------------------------------------+
+|file                                                                    |
++------------------------------------------------------------------------+
+|s3a://user-r-homsi-ece/warehouse/silver/orders/metadata/v1.metadata.json|
+|s3a://user-r-homsi-ece/warehouse/silver/orders/metadata/v2.metadata.json|
+|s3a://user-r-homsi-ece/warehouse/silver/orders/metadata/v3.metadata.json|
++------------------------------------------------------------------------+
+

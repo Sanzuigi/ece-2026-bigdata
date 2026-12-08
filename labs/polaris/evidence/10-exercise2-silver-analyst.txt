@@ -1,0 +1,43 @@
+Polaris principal: silver_analyst
+Step: exercise2
+S3 connector: org.apache.hadoop.fs.s3a.S3AFileSystem
+
+> SHOW NAMESPACES IN polaris
+Error: : org.apache.iceberg.exceptions.ForbiddenException: Forbidden: Principal 'silver_analyst' with activated PrincipalRoles '[silver_analyst_role]' and activated grants via '[silver_analyst_role, silver_reader]' is not authorized for op LIST_NAMESPACES
+
+> SHOW TABLES IN polaris.silver
++---------+---------+-----------+
+|namespace|tableName|isTemporary|
++---------+---------+-----------+
+|   silver|   orders|      false|
+|   silver|    users|      false|
++---------+---------+-----------+
+
+No error
+
+> SELECT count(*) AS orders FROM polaris.silver.orders
++------+
+|orders|
++------+
+|  2829|
++------+
+
+
+> SELECT count(*) AS users FROM polaris.silver.users
++-----+
+|users|
++-----+
+|   50|
++-----+
+
+
+> SHOW TABLES IN polaris.gold
+Error: : org.apache.iceberg.exceptions.ForbiddenException: Forbidden: Principal 'silver_analyst' with activated PrincipalRoles '[silver_analyst_role]' and activated grants via '[silver_analyst_role, silver_reader]' is not authorized for op LIST_TABLES
+
+> SELECT * FROM polaris.gold.orders_by_product
+Error: : org.apache.iceberg.exceptions.ForbiddenException: Forbidden: Principal 'silver_analyst' with activated PrincipalRoles '[silver_analyst_role]' and activated grants via '[silver_analyst_role, silver_reader]' is not authorized for op LOAD_TABLE
+
+> INSERT INTO polaris.silver.orders SELECT * FROM polaris.silver.orders LIMIT 1
+23:49:54.579 [Thread-5] ERROR org.apache.spark.sql.execution.datasources.v2.AppendDataExec - Data source write support IcebergBatchWrite(table=polaris.silver.orders, format=PARQUET) is aborting.
+23:49:54.655 [Thread-5] ERROR org.apache.spark.sql.execution.datasources.v2.AppendDataExec - Data source write support IcebergBatchWrite(table=polaris.silver.orders, format=PARQUET) aborted.
+Error: : org.apache.iceberg.exceptions.ForbiddenException: Forbidden: Principal 'silver_analyst' with activated PrincipalRoles '[silver_analyst_role]' and activated grants via '[silver_analyst_role, silver_reader]' is not authorized for op ADD_TABLE_SNAPSHOT

@@ -1,0 +1,53 @@
+Polaris principal: dev
+Step: register
+S3 connector: org.apache.hadoop.fs.s3a.S3AFileSystem
+
+> SHOW NAMESPACES IN lab
++---------+
+|namespace|
++---------+
+|   silver|
++---------+
+
+
+> SHOW NAMESPACES IN polaris
++---------+
+|namespace|
++---------+
++---------+
+
+version-hint.text: 3
+10 objects under warehouse/silver/orders/
+
+> CREATE NAMESPACE IF NOT EXISTS polaris.silver
+++
+||
+++
+++
+
+
+> CALL polaris.system.register_table( table => 'silver.orders', metadata_file => 's3a://user-r-homsi-ece/warehouse/silver/orders/metadata/v3.metadata.json' )
++-------------------+-------------------+----------------------+
+|current_snapshot_id|total_records_count|total_data_files_count|
++-------------------+-------------------+----------------------+
+|1752134345965458086|2829               |1                     |
++-------------------+-------------------+----------------------+
+
+10 objects under warehouse/silver/orders/
+New objects: []
+
+> SELECT count(*) AS orders FROM polaris.silver.orders
++------+
+|orders|
++------+
+|  2829|
++------+
+
+
+> SELECT count(*) AS orders FROM lab.silver.orders
++------+
+|orders|
++------+
+|  2829|
++------+
+

@@ -1,0 +1,1 @@
+current-schema-id 0 schemas [0, 1] snapshots 1

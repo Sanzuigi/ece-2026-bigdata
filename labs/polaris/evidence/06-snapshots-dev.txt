@@ -1,0 +1,20 @@
+Polaris principal: dev
+Step: snapshots
+S3 connector: org.apache.hadoop.fs.s3a.S3AFileSystem
+
+> SELECT snapshot_id, operation, committed_at FROM polaris.silver.orders.snapshots
++-------------------+---------+-----------------------+
+|snapshot_id        |operation|committed_at           |
++-------------------+---------+-----------------------+
+|1752134345965458086|overwrite|2026-10-26 16:27:31.185|
+|8379743578759389038|append   |2026-10-26 16:27:37.684|
++-------------------+---------+-----------------------+
+
+
+> SELECT count(*) AS orders FROM polaris.silver.orders
++------+
+|orders|
++------+
+|  2829|
++------+
+

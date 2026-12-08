@@ -1,0 +1,15 @@
+warehouse/silver/orders/data/00000-140-2e04d4e9-6afc-4644-b0f6-28b68318707c-0-00001.parquet
+warehouse/silver/orders/data/00000-170-9f65304e-1a07-41e5-a5d1-0bcec60f1788-0-00001.parquet
+warehouse/silver/orders/metadata/db0d55f4-ce66-4859-a8e1-d1cd30c4b9ed-m0.avro
+warehouse/silver/orders/metadata/e7a1e918-5d71-44e7-a621-ecd1547960ae-m0.avro
+warehouse/silver/orders/metadata/snap-1752134345965458086-1-e7a1e918-5d71-44e7-a621-ecd1547960ae.avro
+warehouse/silver/orders/metadata/snap-8379743578759389038-1-db0d55f4-ce66-4859-a8e1-d1cd30c4b9ed.avro
+warehouse/silver/orders/metadata/v1.metadata.json
+warehouse/silver/orders/metadata/v2.metadata.json
+warehouse/silver/orders/metadata/v3.metadata.json
+warehouse/silver/orders/metadata/version-hint.text
+warehouse/silver/users/data/00000-137-31d1aae1-6589-40c8-a7e5-a1692b87f8a9-0-00001.parquet
+warehouse/silver/users/metadata/cc688f74-6c31-4249-8b0c-375240759756-m0.avro
+warehouse/silver/users/metadata/snap-8067420111286679264-1-cc688f74-6c31-4249-8b0c-375240759756.avro
+warehouse/silver/users/metadata/v1.metadata.json
+warehouse/silver/users/metadata/version-hint.text

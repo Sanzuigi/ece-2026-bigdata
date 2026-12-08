@@ -1,0 +1,30 @@
+Polaris principal: dev
+Step: gold
+S3 connector: org.apache.hadoop.fs.s3a.S3AFileSystem
+
+> CREATE NAMESPACE IF NOT EXISTS polaris.gold
+++
+||
+++
+++
+
+
+> CREATE TABLE IF NOT EXISTS polaris.gold.orders_by_product AS SELECT product, count(*) AS orders, sum(quantity) AS quantity FROM polaris.silver.orders GROUP BY product
+++
+||
+++
+++
+
+
+> SELECT * FROM polaris.gold.orders_by_product ORDER BY orders DESC
++---------+------+--------+
+|  product|orders|quantity|
++---------+------+--------+
+|croissant|   491|    1523|
+|    drink|   484|    1493|
+|  brioche|   468|    1424|
+|   cookie|   466|    1365|
+|    donut|   462|    1390|
+|    bread|   458|    1420|
++---------+------+--------+
+

@@ -1,0 +1,48 @@
+Polaris principal: dev
+Step: cleanup
+S3 connector: org.apache.hadoop.fs.s3a.S3AFileSystem
+
+> DROP TABLE IF EXISTS polaris.gold.orders_by_product
+++
+||
+++
+++
+
+
+> DROP TABLE IF EXISTS polaris.silver.users
+++
+||
+++
+++
+
+
+> DROP NAMESPACE IF EXISTS polaris.gold
+++
+||
+++
+++
+
+
+> SHOW NAMESPACES IN polaris
++---------+
+|namespace|
++---------+
+|   silver|
++---------+
+
+
+> SHOW TABLES IN polaris.silver
++---------+---------+-----------+
+|namespace|tableName|isTemporary|
++---------+---------+-----------+
+|   silver|   orders|      false|
++---------+---------+-----------+
+
+
+> SELECT count(*) AS orders FROM polaris.silver.orders
++------+
+|orders|
++------+
+|  2829|
++------+
+

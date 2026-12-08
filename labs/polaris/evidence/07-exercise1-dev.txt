@@ -1,0 +1,64 @@
+Polaris principal: dev
+Step: exercise1
+S3 connector: org.apache.hadoop.fs.s3a.S3AFileSystem
+
+> SELECT snapshot_id, operation, committed_at FROM polaris.silver.users.snapshots
++-------------------+---------+-----------------------+
+|snapshot_id        |operation|committed_at           |
++-------------------+---------+-----------------------+
+|2511847925106453635|overwrite|2026-12-08 23:42:41.299|
++-------------------+---------+-----------------------+
+
+
+> SELECT count(*) AS metadata_files FROM polaris.silver.users.metadata_log_entries
++--------------+
+|metadata_files|
++--------------+
+|             2|
++--------------+
+
+
+> ALTER TABLE polaris.silver.users DROP COLUMN country
+++
+||
+++
+++
+
+
+> DESCRIBE polaris.silver.users
++-------------------+---------+-------+
+|           col_name|data_type|comment|
++-------------------+---------+-------+
+|            user_id|   string|   NULL|
+|           username|   string|   NULL|
+|               name|   string|   NULL|
+|                sex|   string|   NULL|
+|              email|   string|   NULL|
+|          birthdate|     date|   NULL|
+|             street|   string|   NULL|
+|               city|   string|   NULL|
+|              state|   string|   NULL|
+|           zip_code|   string|   NULL|
+|username_normalized|   string|   NULL|
+| birthdate_original|     date|   NULL|
+| birthdate_is_valid|  boolean|   NULL|
++-------------------+---------+-------+
+
+
+> SELECT snapshot_id, operation, committed_at FROM polaris.silver.users.snapshots
++-------------------+---------+-----------------------+
+|snapshot_id        |operation|committed_at           |
++-------------------+---------+-----------------------+
+|2511847925106453635|overwrite|2026-12-08 23:42:41.299|
++-------------------+---------+-----------------------+
+
+
+> SELECT file, latest_snapshot_id, latest_schema_id FROM polaris.silver.users.metadata_log_entries ORDER BY timestamp
++--------------------------------------------------------------------------------------------------------------+-------------------+----------------+
+|file                                                                                                          |latest_snapshot_id |latest_schema_id|
++--------------------------------------------------------------------------------------------------------------+-------------------+----------------+
+|s3://user-r-homsi-ece/warehouse/silver/users/metadata/00000-7f3323fc-d756-4570-b323-c5d42d06ce9d.metadata.json|2511847925106453635|0               |
+|s3://user-r-homsi-ece/warehouse/silver/users/metadata/00001-ec756b96-7277-4777-b1e7-b84101cdffff.metadata.json|2511847925106453635|0               |
+|s3://user-r-homsi-ece/warehouse/silver/users/metadata/00002-0db2bae3-a33a-4c1d-9a0d-229d9a2c516f.metadata.json|2511847925106453635|0               |
++--------------------------------------------------------------------------------------------------------------+-------------------+----------------+
+

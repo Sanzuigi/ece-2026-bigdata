@@ -1,0 +1,20 @@
+Catalog role silver_reader
+{"name":"silver_reader","properties":{},"createTimestamp":1796773760087,"lastUpdateTimestamp":1796773760087,"entityVersion":1} [HTTP 201]
+Grant NAMESPACE_READ_PROPERTIES on namespace silver
+ [HTTP 201]
+Grant TABLE_LIST on namespace silver
+ [HTTP 201]
+Grant TABLE_READ_PROPERTIES on namespace silver
+ [HTTP 201]
+Grant TABLE_READ_DATA on namespace silver
+ [HTTP 201]
+Principal role silver_analyst_role
+{"name":"silver_analyst_role","federated":false,"properties":{},"createTimestamp":1796773760630,"lastUpdateTimestamp":1796773760630,"entityVersion":1} [HTTP 201]
+ [HTTP 201]
+Principal silver_analyst
+{
+  "principal": "silver_analyst",
+}
+ [HTTP 201]
+Grants of silver_reader
+{"grants":[{"namespace":["silver"],"privilege":"NAMESPACE_READ_PROPERTIES","type":"namespace"},{"namespace":["silver"],"privilege":"TABLE_LIST","type":"namespace"},{"namespace":["silver"],"privilege":"TABLE_READ_PROPERTIES","type":"namespace"},{"namespace":["silver"],"privilege":"TABLE_READ_DATA","type":"namespace"}]} [HTTP 200]

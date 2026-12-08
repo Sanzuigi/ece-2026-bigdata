@@ -1,0 +1,45 @@
+Polaris principal: analyst
+Step: read
+S3 connector: org.apache.hadoop.fs.s3a.S3AFileSystem
+
+> SHOW NAMESPACES IN polaris
+Error: : org.apache.iceberg.exceptions.ForbiddenException: Forbidden: Principal 'analyst' with activated PrincipalRoles '[data_analyst]' and activated grants via '[data_analyst, catalog_reader]' is not authorized for op LIST_NAMESPACES
+
+> SHOW TABLES IN polaris.silver
++---------+---------+-----------+
+|namespace|tableName|isTemporary|
++---------+---------+-----------+
+|   silver|   orders|      false|
+|   silver|    users|      false|
++---------+---------+-----------+
+
+No error
+
+> SELECT product, count(*) FROM polaris.silver.orders GROUP BY product
++---------+--------+
+|  product|count(1)|
++---------+--------+
+|    donut|     462|
+|   cookie|     466|
+|croissant|     491|
+|    bread|     458|
+|  brioche|     468|
+|    drink|     484|
++---------+--------+
+
+
+> SELECT count(*) AS users FROM polaris.silver.users
++-----+
+|users|
++-----+
+|   50|
++-----+
+
+
+> INSERT INTO polaris.silver.orders SELECT * FROM polaris.silver.orders LIMIT 1
+23:47:22.232 [Thread-5] ERROR org.apache.spark.sql.execution.datasources.v2.AppendDataExec - Data source write support IcebergBatchWrite(table=polaris.silver.orders, format=PARQUET) is aborting.
+23:47:22.341 [Thread-5] ERROR org.apache.spark.sql.execution.datasources.v2.AppendDataExec - Data source write support IcebergBatchWrite(table=polaris.silver.orders, format=PARQUET) aborted.
+Error: : org.apache.iceberg.exceptions.ForbiddenException: Forbidden: Principal 'analyst' with activated PrincipalRoles '[data_analyst]' and activated grants via '[data_analyst, catalog_reader]' is not authorized for op ADD_TABLE_SNAPSHOT
+
+> ALTER TABLE polaris.silver.users ADD COLUMN phone STRING
+Error: : org.apache.iceberg.exceptions.ForbiddenException: Forbidden: Principal 'analyst' with activated PrincipalRoles '[data_analyst]' and activated grants via '[data_analyst, catalog_reader]' is not authorized for op ADD_TABLE_SCHEMA
