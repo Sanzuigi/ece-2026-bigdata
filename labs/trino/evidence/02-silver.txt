@@ -1,0 +1,25 @@
+> SELECT count(*) AS orders FROM lakehouse.silver.orders
+   orders
+0    2829
+
+> SELECT count(*) AS users FROM lakehouse.silver.users
+   users
+0     50
+
+> SELECT state, count(*) AS users, count_if(city IS NULL) AS missing_city FROM lakehouse.silver.users GROUP BY state ORDER BY users DESC LIMIT 10
+  state  users  missing_city
+0    AE      3             3
+1    FM      3             0
+2    TX      2             0
+3    DE      2             0
+4    PA      2             0
+5    VT      2             0
+6    NJ      2             0
+7    HI      2             0
+8    VI      2             0
+9    AP      2             2
+
+> SELECT count(*) AS orphan_orders FROM lakehouse.silver.orders AS o LEFT JOIN lakehouse.silver.users AS u ON u.user_id = o.user_id WHERE u.user_id IS NULL
+   orphan_orders
+0              0
+

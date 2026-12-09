@@ -1,0 +1,52 @@
+> SELECT version()
+  _col0
+0   480
+
+> SHOW SCHEMAS
+               Schema
+0  information_schema
+1              silver
+2              system
+
+> SHOW CATALOGS
+     Catalog
+0  lakehouse
+1     system
+2      tpcds
+3       tpch
+
+> SHOW SCHEMAS FROM lakehouse
+               Schema
+0  information_schema
+1              silver
+2              system
+
+> SHOW TABLES FROM lakehouse.silver
+    Table
+0  orders
+1   users
+
+> DESCRIBE lakehouse.silver.orders
+       Column                         Type Extra Comment
+0    order_id                      varchar              
+1     user_id                      varchar              
+2  ordered_at  timestamp(6) with time zone              
+3    quantity                      integer              
+4     product                      varchar              
+
+> DESCRIBE lakehouse.silver.users
+                 Column     Type Extra Comment
+0               user_id  varchar              
+1              username  varchar              
+2                  name  varchar              
+3                   sex  varchar              
+4                 email  varchar              
+5             birthdate     date              
+6                street  varchar              
+7                  city  varchar              
+8                 state  varchar              
+9              zip_code  varchar              
+10  username_normalized  varchar              
+11   birthdate_original     date              
+12   birthdate_is_valid  boolean              
+

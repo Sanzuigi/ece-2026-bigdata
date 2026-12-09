@@ -1,0 +1,14 @@
+> SELECT snapshot_id, committed_at, operation FROM lakehouse.silver."orders$snapshots" ORDER BY committed_at
+           snapshot_id                  committed_at  operation
+0  1752134345965458086 2026-10-26 16:27:31.185+00:00  overwrite
+1  8379743578759389038 2026-10-26 16:27:37.684+00:00     append
+
+> SELECT file_path, file_format, record_count, file_size_in_bytes FROM lakehouse.silver."orders$files"
+                                                                                                            file_path file_format  record_count  file_size_in_bytes
+0  s3a://user-r-homsi-ece/warehouse/silver/orders/data/00000-140-2e04d4e9-6afc-4644-b0f6-28b68318707c-0-00001.parquet     PARQUET          2829               84055
+
+> SELECT * FROM lakehouse.silver."orders$history"
+                made_current_at          snapshot_id     parent_id  is_current_ancestor
+0 2026-10-26 16:27:31.185+00:00  1752134345965458086           NaN                 True
+1 2026-10-26 16:27:37.684+00:00  8379743578759389038  1.752134e+18                False
+

@@ -1,0 +1,8 @@
+> kubectl logs deploy/trino-coordinator | grep iceberg settings, then GET namespaces/gold and tables/top_products from Polaris as dev
+2026-12-09T00:22:27.651Z	INFO	main	io.trino.bootstrap.catalog.lakehouse	iceberg.unique-table-location                                  true              true                                             Use randomized, un
+2026-12-09T00:22:27.651Z	INFO	main	io.trino.bootstrap.catalog.lakehouse	iceberg.rest-catalog.case-insensitive-name-matching            false             false                                            Match object names
+2026-12-09T00:22:27.651Z	INFO	main	io.trino.bootstrap.catalog.lakehouse	iceberg.rest-catalog.case-insensitive-name-matching.cache-ttl  1.00m             1.00m                                            Duration to keep c
+2026-12-09T00:22:27.651Z	INFO	main	io.trino.bootstrap.catalog.lakehouse	iceberg.rest-catalog.nested-namespace-enabled                  false             false                                            Support querying o
+2026-12-09T00:22:27.651Z	INFO	main	io.trino.bootstrap.catalog.lakehouse	iceberg.rest-catalog.vended-credentials-enabled                false             false                                            Use credentials pr
+{"namespace":["gold"],"properties":{"location":"s3://user-r-homsi-ece/warehouse/gold/"}}
+{"location":"s3://user-r-homsi-ece/warehouse/gold/top_products-520402ffe6ca49cf9f5d125268f206a4","current":"s3://user-r-homsi-ece/warehouse/gold/top_products-520402ffe6ca49cf9f5d125268f206a4/metadata/00002-b1021a23-9ab9-41f8-9129-aaa677541840.metadata.json"}

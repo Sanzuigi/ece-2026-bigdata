@@ -1,0 +1,45 @@
+> kubectl create secret generic trino-polaris-oauth (POLARIS_DEV_CREDENTIAL)
+secret/trino-polaris-oauth created
+> kubectl create secret generic polaris-s3 (AWS_*)
+secret/polaris-s3 unchanged
+> kubectl create configmap trino-polaris-config
+configmap/trino-polaris-config created
+> helm repo add trino https://trinodb.github.io/charts
+"trino" has been added to your repositories
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "trino" chart repository
+Update Complete. ⎈Happy Helming!⎈
+> helm dependency update ./trino/deployment
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "trino" chart repository
+Update Complete. ⎈Happy Helming!⎈
+Saving 1 charts
+Downloading trino from repo https://trinodb.github.io/charts
+Deleting outdated charts
+> helm upgrade --install trino ./trino/deployment --wait
+Release "trino" does not exist. Installing it now.
+NAME: trino
+LAST DEPLOYED: Wed Dec  9 00:21:26 2026
+NAMESPACE: user-r-homsi-ece
+STATUS: deployed
+REVISION: 1
+helm took 75 seconds
+> kubectl get pods
+NAME                                 READY   STATUS      RESTARTS   AGE
+polaris-6f4544b96f-qx4s7             1/1     Running     0          45m
+polaris-bootstrap-w6wvh              0/1     Completed   0          43m
+polaris-postgresql-0                 1/1     Running     0          45m
+trino-coordinator-54f77bfc85-mfcj5   1/1     Running     0          74s
+vscode-pyspark-543002-0              1/1     Running     0          5m16s
+> curl -i http://trino:8080/v1/info
+HTTP/1.1 200 OK
+Date: Wed, 09 Dec 2026 00:22:40 GMT
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+Transfer-Encoding: chunked
+
+{"nodeId":"trino-coordinator-54f77bfc85-mfcj5","state":"ACTIVE","nodeVersion":{"version":"480"},"environment":"production","coordinator":true,"coordinatorId":"33jfu","starting":false,"uptime":"49.18s"}
+> resource quota used
+{"count/pods":"5","limits.cpu":"3750m","limits.memory":"3792Mi","requests.cpu":"600m","requests.memory":"1008Mi","requests.storage":"11Gi"}
+{"count/pods":"8","limits.cpu":"4","limits.memory":"4Gi","requests.cpu":"1","requests.memory":"1Gi","requests.storage":"20Gi"}
+done

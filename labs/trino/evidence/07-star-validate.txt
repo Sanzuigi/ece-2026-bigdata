@@ -1,0 +1,16 @@
+silver_orders 2829 fact_orders 2829
+silver_units 8615 fact_units 8615
+unmatched 0
+All assertions passed
+> SELECT count(*) AS orders, count(DISTINCT order_id) AS order_ids FROM lakehouse.gold.fact_orders
+   orders  order_ids
+0    2829       2829
+
+> SELECT count(*) AS users, count(DISTINCT user_id) AS user_ids FROM lakehouse.silver.users
+   users  user_ids
+0     50        50
+
+> SELECT count(*) AS wrong_product FROM lakehouse.silver.orders AS o JOIN lakehouse.gold.fact_orders AS f ON f.order_id = o.order_id JOIN lakehouse.gold.dim_product AS p ON p.product_key = f.product_key WHERE p.product <> o.product
+   wrong_product
+0              0
+

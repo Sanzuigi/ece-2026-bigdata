@@ -1,0 +1,41 @@
+
+> SELECT u.state, date_trunc('month', o.ordered_at) AS month, count(*) AS orders, sum(o.quantity) AS units, count(DISTINCT o.user_id) AS buyers FROM polaris.silver.orders AS o JOIN polaris.silver.users AS u ON u.user_id = o.user_id GROUP BY 1, 2 ORDER BY month, state
++-----+-------------------+------+-----+------+
+|state|month              |orders|units|buyers|
++-----+-------------------+------+-----+------+
+|AL   |2020-01-01 00:00:00|65    |199  |1     |
+|AP   |2020-01-01 00:00:00|17    |49   |1     |
+|AS   |2020-01-01 00:00:00|12    |40   |1     |
+|CO   |2020-01-01 00:00:00|17    |43   |1     |
+|FM   |2020-01-01 00:00:00|66    |200  |1     |
+|GA   |2020-01-01 00:00:00|4     |12   |1     |
+|IN   |2020-01-01 00:00:00|49    |175  |1     |
+|KY   |2020-01-01 00:00:00|83    |256  |1     |
+|MH   |2020-01-01 00:00:00|21    |57   |1     |
+|NE   |2020-01-01 00:00:00|11    |30   |1     |
++-----+-------------------+------+-----+------+
+only showing top 10 rows
+
+> SELECT count(*) AS rows, sum(orders) AS orders, sum(units) AS units FROM spark_result
++----+------+-----+
+|rows|orders|units|
++----+------+-----+
+|51  |2830  |8619 |
++----+------+-----+
+
+
+> SELECT count(*) AS rows, sum(orders) AS orders, sum(units) AS units FROM polaris.gold.orders_by_state_month
++----+------+-----+
+|rows|orders|units|
++----+------+-----+
+|51  |2830  |8619 |
++----+------+-----+
+
+
+> SELECT count(*) AS different_rows FROM spark_result AS s FULL OUTER JOIN polaris.gold.orders_by_state_month AS t ON s.state <=> t.state AND s.month = t.month WHERE t.month IS NULL OR s.month IS NULL OR s.orders <> t.orders OR s.units <> t.units OR s.buyers <> t.buyers
++--------------+
+|different_rows|
++--------------+
+|0             |
++--------------+
+

@@ -1,0 +1,36 @@
+current snapshot of orders_by_state_month before the MERGE 868611529618567748
+> INSERT INTO lakehouse.silver.orders (order_id, user_id, ordered_at, quantity, product) SELECT CAST(uuid() AS varchar), user_id, current_timestamp, quantity, product FROM lakehouse.silver.orders ORDER BY ordered_at LIMIT 1
+   rows
+0     1
+
+> SELECT o.*, u.state FROM lakehouse.silver.orders AS o JOIN lakehouse.silver.users AS u ON u.user_id = o.user_id ORDER BY ordered_at DESC LIMIT 1
+                               order_id                               user_id                    ordered_at  quantity product state
+0  4349b36f-2135-48d8-a2be-4e5d29aa4074  bdd640fb-0667-4ad1-9c80-317fa3b1799d 2026-12-09 00:27:09.752+00:00         4   drink    KY
+
+> MERGE INTO lakehouse.gold.orders_by_state_month AS t USING ( SELECT u.state, date_trunc('month', o.ordered_at) AS month, count(*) AS orders, sum(o.quantity) AS units, count(DISTINCT o.user_id) AS buyers FROM lakehouse.silver.orders AS o JOIN lakehouse.silver.users AS u ON u.user_id = o.user_id GROUP BY 1, 2 ) AS s ON t.state IS NOT DISTINCT FROM s.state AND t.month = s.month WHEN MATCHED AND (t.orders <> s.orders OR t.units <> s.units OR t.buyers <> s.buyers) THEN UPDATE SET orders = s.orders, units = s.units, buyers = s.buyers WHEN NOT MATCHED THEN INSERT (state, month, orders, units, buyers) VALUES (s.state, s.month, s.orders, s.units, s.buyers)
+   rows
+0     1
+
+> SELECT snapshot_id, committed_at, operation, summary['added-records'] AS added FROM lakehouse.gold."orders_by_state_month$snapshots" ORDER BY committed_at
+           snapshot_id                  committed_at  operation added
+0   868611529618567748 2026-12-09 00:25:31.907+00:00     append    50
+1  5273749012371052871 2026-12-09 00:27:19.832+00:00  overwrite     1
+
+> SELECT count(*) AS state_months, sum(orders) AS orders, sum(units) AS units FROM lakehouse.gold.orders_by_state_month FOR VERSION AS OF 868611529618567748
+   state_months  orders  units
+0            50    2829   8615
+
+> SELECT count(*) AS state_months, sum(orders) AS orders, sum(units) AS units FROM lakehouse.gold.orders_by_state_month
+   state_months  orders  units
+0            51    2830   8619
+
+> SELECT count(*) AS orders, sum(quantity) AS units FROM lakehouse.silver.orders
+   orders  units
+0    2830   8619
+
+> SELECT * FROM lakehouse.gold.orders_by_state_month ORDER BY month DESC LIMIT 3
+  state                     month  orders  units  buyers
+0    KY 2026-12-01 00:00:00+00:00       1      4       1
+1    DE 2020-04-01 00:00:00+00:00      56    167       1
+2    VT 2020-04-01 00:00:00+00:00      83    253       1
+

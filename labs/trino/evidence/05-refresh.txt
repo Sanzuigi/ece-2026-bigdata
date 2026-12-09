@@ -1,0 +1,26 @@
+> DELETE FROM lakehouse.gold.top_products
+   rows
+0     6
+
+> INSERT INTO lakehouse.gold.top_products SELECT product, count(*), sum(quantity), rank() OVER (ORDER BY sum(quantity) DESC) FROM lakehouse.silver.orders GROUP BY product
+   rows
+0     6
+
+> SELECT snapshot_id, committed_at, operation, element_at(summary, 'added-records') AS added, element_at(summary, 'deleted-records') AS deleted FROM lakehouse.gold."top_products$snapshots" ORDER BY committed_at
+           snapshot_id                  committed_at operation added deleted
+0  3727843136969869237 2026-12-09 00:25:38.542+00:00    append     6     NaN
+1  1517959432314408689 2026-12-09 00:26:02.607+00:00    delete   NaN       6
+2  4521316952870942691 2026-12-09 00:26:06.084+00:00    append     6     NaN
+
+> SELECT count(*) AS products FROM lakehouse.gold.top_products FOR VERSION AS OF 3727843136969869237
+   products
+0         6
+
+> SELECT count(*) AS products FROM lakehouse.gold.top_products
+   products
+0         6
+
+> SELECT count(*) AS products FROM lakehouse.gold.top_products FOR VERSION AS OF 1517959432314408689
+   products
+0         0
+

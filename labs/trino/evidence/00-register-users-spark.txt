@@ -1,0 +1,48 @@
+
+> SHOW TABLES IN polaris.silver
++---------+---------+-----------+
+|namespace|tableName|isTemporary|
++---------+---------+-----------+
+|silver   |users    |false      |
+|silver   |orders   |false      |
++---------+---------+-----------+
+
+
+> SELECT file FROM polaris.silver.users.metadata_log_entries
++---------------------------------------------------------------------------------------------------------------+
+|file                                                                                                           |
++---------------------------------------------------------------------------------------------------------------+
+|s3://user-r-homsi-ece/warehouse/silver/users/metadata/00000-7f3323fc-d756-4570-b323-c5d42d06ce9d.metadata.json |
+|s3://user-r-homsi-ece/warehouse/silver/users/metadata/00001-ec756b96-7277-4777-b1e7-b84101cdffff.metadata.json |
+|s3a://user-r-homsi-ece/warehouse/silver/users/metadata/00002-0db2bae3-a33a-4c1d-9a0d-229d9a2c516f.metadata.json|
++---------------------------------------------------------------------------------------------------------------+
+
+
+> SELECT count(*) AS users FROM polaris.silver.users
++-----+
+|users|
++-----+
+|50   |
++-----+
+
+
+> DESCRIBE polaris.silver.users
++-------------------+---------+-------+
+|col_name           |data_type|comment|
++-------------------+---------+-------+
+|user_id            |string   |NULL   |
+|username           |string   |NULL   |
+|name               |string   |NULL   |
+|sex                |string   |NULL   |
+|email              |string   |NULL   |
+|birthdate          |date     |NULL   |
+|street             |string   |NULL   |
+|city               |string   |NULL   |
+|state              |string   |NULL   |
+|zip_code           |string   |NULL   |
+|username_normalized|string   |NULL   |
+|birthdate_original |date     |NULL   |
+|birthdate_is_valid |boolean  |NULL   |
++-------------------+---------+-------+
+
+finished

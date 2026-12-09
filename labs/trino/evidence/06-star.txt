@@ -1,0 +1,63 @@
+> CREATE TABLE lakehouse.gold.dim_user AS SELECT row_number() OVER (ORDER BY user_id) AS user_key, user_id, username, name, sex, birthdate, city, state, zip_code FROM lakehouse.silver.users
+   rows
+0    50
+
+> CREATE TABLE lakehouse.gold.dim_product AS SELECT row_number() OVER (ORDER BY product) AS product_key, product FROM (SELECT DISTINCT product FROM lakehouse.silver.orders)
+   rows
+0     6
+
+first_day 2020-01-01 last_day 2020-04-27
+> CREATE TABLE lakehouse.gold.dim_date AS SELECT CAST(date_format(CAST(d AS timestamp), '%Y%m%d') AS integer) AS date_key, d AS full_date, year(d) AS year, quarter(d) AS quarter, month(d) AS month, date_format(CAST(d AS timestamp), '%M') AS month_name, day_of_week(d) AS day_of_week, day_of_week(d) IN (6, 7) AS is_weekend FROM UNNEST(sequence(DATE '2020-01-01', DATE '2020-04-27', INTERVAL '1' DAY)) AS t(d)
+   rows
+0   118
+
+> CREATE TABLE lakehouse.gold.fact_orders AS SELECT o.order_id, u.user_key, p.product_key, CAST(date_format(o.ordered_at, '%Y%m%d') AS integer) AS date_key, o.ordered_at, o.quantity FROM lakehouse.silver.orders AS o LEFT JOIN lakehouse.gold.dim_user AS u ON u.user_id = o.user_id LEFT JOIN lakehouse.gold.dim_product AS p ON p.product = o.product
+   rows
+0  2829
+
+> SELECT 'dim_user' AS table_name, count(*) AS row_count FROM lakehouse.gold.dim_user UNION ALL SELECT 'dim_product', count(*) FROM lakehouse.gold.dim_product UNION ALL SELECT 'dim_date', count(*) FROM lakehouse.gold.dim_date UNION ALL SELECT 'fact_orders', count(*) FROM lakehouse.gold.fact_orders
+    table_name  row_count
+0     dim_user         50
+1  dim_product          6
+2     dim_date        118
+3  fact_orders       2829
+
+> SELECT d.year, u.state, p.product, count(*) AS orders, sum(f.quantity) AS units FROM lakehouse.gold.fact_orders AS f JOIN lakehouse.gold.dim_date AS d ON d.date_key = f.date_key JOIN lakehouse.gold.dim_user AS u ON u.user_key = f.user_key JOIN lakehouse.gold.dim_product AS p ON p.product_key = f.product_key GROUP BY d.year, u.state, p.product ORDER BY units DESC LIMIT 10
+   year state    product  orders  units
+0  2020    FM    brioche      43    134
+1  2020    VI      bread      37    110
+2  2020    HI      bread      35    110
+3  2020    HI  croissant      36    107
+4  2020    VI  croissant      34    107
+5  2020    VI    brioche      33    104
+6  2020    FM  croissant      32    102
+7  2020    AE      bread      31    100
+8  2020    FM      donut      33     98
+9  2020    VT      drink      33     96
+
+> SELECT u.state, d.year, d.month, count(*) AS orders, sum(f.quantity) AS units, count(DISTINCT f.user_key) AS buyers FROM lakehouse.gold.fact_orders AS f JOIN lakehouse.gold.dim_date AS d ON d.date_key = f.date_key JOIN lakehouse.gold.dim_user AS u ON u.user_key = f.user_key GROUP BY u.state, d.year, d.month ORDER BY d.year, d.month, u.state LIMIT 10
+  state  year  month  orders  units  buyers
+0    AL  2020      1      65    199       1
+1    AP  2020      1      17     49       1
+2    AS  2020      1      12     40       1
+3    CO  2020      1      17     43       1
+4    FM  2020      1      66    200       1
+5    GA  2020      1       4     12       1
+6    IN  2020      1      49    175       1
+7    KY  2020      1      83    256       1
+8    MH  2020      1      21     57       1
+9    NE  2020      1      11     30       1
+
+> SELECT * FROM lakehouse.gold.orders_by_state_month ORDER BY month, state LIMIT 10
+  state                     month  orders  units  buyers
+0    AL 2020-01-01 00:00:00+00:00      65    199       1
+1    AP 2020-01-01 00:00:00+00:00      17     49       1
+2    AS 2020-01-01 00:00:00+00:00      12     40       1
+3    CO 2020-01-01 00:00:00+00:00      17     43       1
+4    FM 2020-01-01 00:00:00+00:00      66    200       1
+5    GA 2020-01-01 00:00:00+00:00       4     12       1
+6    IN 2020-01-01 00:00:00+00:00      49    175       1
+7    KY 2020-01-01 00:00:00+00:00      83    256       1
+8    MH 2020-01-01 00:00:00+00:00      21     57       1
+9    NE 2020-01-01 00:00:00+00:00      11     30       1
+

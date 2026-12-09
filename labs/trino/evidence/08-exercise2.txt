@@ -1,0 +1,22 @@
+> CREATE TABLE lakehouse.gold.cohorts AS SELECT floor(year(u.birthdate) / 10) * 10 AS decade, count(DISTINCT u.user_id) AS users, count(o.order_id) AS orders, avg(o.quantity) AS avg_units_per_order FROM lakehouse.silver.users AS u LEFT JOIN lakehouse.silver.orders AS o ON o.user_id = u.user_id GROUP BY 1
+   rows
+0    11
+
+> SELECT * FROM lakehouse.gold.cohorts ORDER BY decade
+    decade  users  orders  avg_units_per_order
+0   1910.0      1      47             3.191489
+1   1930.0      5     198             3.136364
+2   1940.0      4     273             3.062271
+3   1950.0      6     340             3.014706
+4   1960.0      8     433             3.016166
+5   1970.0      5     369             2.994580
+6   1980.0      2      81             2.790123
+7   1990.0      5     402             3.072139
+8   2000.0      5     171             2.982456
+9   2010.0      4     227             3.092511
+10     NaN      5     288             3.121528
+
+> SELECT sum(users) AS users, sum(orders) AS orders FROM lakehouse.gold.cohorts
+   users  orders
+0     50    2829
+

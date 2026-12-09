@@ -1,0 +1,136 @@
+> EXPLAIN (TYPE DISTRIBUTED) SELECT u.state, count(*) AS orders FROM lakehouse.silver.orders AS o JOIN lakehouse.silver.users AS u ON u.user_id = o.user_id GROUP BY u.state
+Trino version: 480
+Fragment 0 [HASH]
+    Output layout: [state, count]
+    Output partitioning: SINGLE []
+    Output[columnNames = [state, orders]]
+    │   Layout: [state:varchar, count:bigint]
+    │   Estimates: {rows: ? (?), cpu: 0, memory: 0B, network: 0B}
+    │   orders := count
+    └─ Aggregate[type = FINAL, keys = [state]]
+       │   Layout: [state:varchar, count:bigint]
+       │   Estimates: {rows: ? (?), cpu: ?, memory: ?, network: 0B}
+       │   count := count(count_4)
+       └─ LocalExchange[partitioning = HASH, arguments = [state::varchar]]
+          │   Layout: [state:varchar, count_4:bigint]
+          │   Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}
+          └─ RemoteSource[sourceFragmentIds = [1]]
+                 Layout: [state:varchar, count_4:bigint]
+
+Fragment 1 [SOURCE]
+    Output layout: [state, count_4]
+    Output partitioning: HASH [state]
+    Aggregate[type = PARTIAL, keys = [state]]
+    │   Layout: [state:varchar, count_4:bigint]
+    │   count_4 := count(*)
+    └─ InnerJoin[criteria = (user_id = user_id_0), distribution = REPLICATED]
+       │   Layout: [state:varchar]
+       │   Estimates: {rows: ? (?), cpu: ?, memory: 4.02kB, network: 0B}
+       │   Distribution: REPLICATED
+       │   dynamicFilterAssignments = {user_id_0 -> #df_314}
+       ├─ ScanFilter[table = lakehouse:silver.orders$data@1752134345965458086, dynamicFilters = {user_id = #df_314}]
+       │      Layout: [user_id:varchar]
+       │      Estimates: {rows: 2829 (22.36kB), cpu: 22.36k, memory: 0B, network: 0B}/{rows: 2829 (22.36kB), cpu: 22.36k, memory: 0B, network: 0B}
+       │      user_id := 2:user_id:varchar
+       └─ LocalExchange[partitioning = SINGLE]
+          │   Layout: [user_id_0:varchar, state:varchar]
+          │   Estimates: {rows: 50 (4.02kB), cpu: 0, memory: 0B, network: 0B}
+          └─ RemoteSource[sourceFragmentIds = [2]]
+                 Layout: [user_id_0:varchar, state:varchar]
+
+Fragment 2 [SOURCE]
+    Output layout: [user_id_0, state]
+    Output partitioning: BROADCAST []
+    TableScan[table = lakehouse:silver.users$data@2511847925106453635]
+        Layout: [user_id_0:varchar, state:varchar]
+        Estimates: {rows: 50 (4.02kB), cpu: 4.02k, memory: 0B, network: 0B}
+        state := 9:state:varchar
+        user_id_0 := 1:user_id:varchar
+
+
+
+> EXPLAIN ANALYZE SELECT u.state, count(*) AS orders FROM lakehouse.silver.orders AS o JOIN lakehouse.silver.users AS u ON u.user_id = o.user_id GROUP BY u.state
+Trino version: 480
+Queued: 744.56us, Analysis: 686.83ms, Planning: 437.45ms, Execution: 3.41s, Finishing: 0.00ns
+Fragment 1 [HASH]
+    CPU: 10.50ms, Scheduled: 10.63ms, Blocked 9.18s (Input: 4.59s, Output: 0.00ns), Input: 37 rows (592B); per task: avg.: 37.00 std.dev.: 0.00, Output: 37 rows (592B)
+    Peak Memory: 840B, Tasks count: 1; per task: max: 840B
+    Output layout: [state, count]
+    Output partitioning: SINGLE []
+    Aggregate[type = FINAL, keys = [state]]
+    │   Layout: [state:varchar, count:bigint]
+    │   Estimates: {rows: ? (?), cpu: ?, memory: ?, network: 0B}
+    │   CPU: 7.00ms (2.95%), Scheduled: 7.00ms (0.77%), Blocked: 0.00ns (0.00%), Output: 37 rows (592B)
+    │   Input avg.: 18.50 rows, Input std.dev.: 2.70%
+    │   count := count(count_4)
+    └─ LocalExchange[partitioning = HASH, arguments = [state::varchar]]
+       │   Layout: [state:varchar, count_4:bigint]
+       │   Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}
+       │   CPU: 2.00ms (0.84%), Scheduled: 2.00ms (0.22%), Blocked: 4.59s (40.52%), Output: 37 rows (592B)
+       │   Input avg.: 18.50 rows, Input std.dev.: 100.00%
+       └─ RemoteSource[sourceFragmentIds = [2]]
+              Layout: [state:varchar, count_4:bigint]
+              CPU: 1.00ms (0.42%), Scheduled: 1.00ms (0.11%), Blocked: 4.59s (40.52%), Output: 37 rows (592B)
+              Input avg.: 18.50 rows, Input std.dev.: 100.00%
+
+Fragment 2 [SOURCE]
+    CPU: 214.01ms, Scheduled: 803.58ms, Blocked 2.15s (Input: 783.32ms, Output: 0.00ns), Input: 2879 rows (126.66kB); per task: avg.: 2879.00 std.dev.: 0.00, Output: 37 rows (592B)
+    Peak Memory: 128.42kB, Tasks count: 1; per task: max: 128.42kB
+    Output layout: [state, count_4]
+    Output partitioning: HASH [state]
+    Aggregate[type = PARTIAL, keys = [state]]
+    │   Layout: [state:varchar, count_4:bigint]
+    │   CPU: 31.00ms (13.08%), Scheduled: 78.00ms (8.60%), Blocked: 0.00ns (0.00%), Output: 37 rows (592B)
+    │   Input avg.: 2829.00 rows, Input std.dev.: 0.00%
+    │   count_4 := count(*)
+    └─ InnerJoin[criteria = (user_id = user_id_0), distribution = REPLICATED]
+       │   Layout: [state:varchar]
+       │   Estimates: {rows: ? (?), cpu: ?, memory: 4.02kB, network: 0B}
+       │   CPU: 92.00ms (38.82%), Scheduled: 354.00ms (39.03%), Blocked: 1.20s (10.59%), Output: 2829 rows (19.34kB)
+       │   Left (probe) Input avg.: 2829.00 rows, Input std.dev.: 0.00%
+       │   Right (build) Input avg.: 50.00 rows, Input std.dev.: 0.00%
+       │   Distribution: REPLICATED
+       │   dynamicFilterAssignments = {user_id_0 -> #df_373}
+       ├─ ScanFilter[table = lakehouse:silver.orders$data@1752134345965458086, dynamicFilters = {user_id = #df_373}]
+       │      Layout: [user_id:varchar]
+       │      Estimates: {rows: 2829 (22.36kB), cpu: 22.36k, memory: 0B, network: 0B}/{rows: 2829 (22.36kB), cpu: 22.36k, memory: 0B, network: 0B}
+       │      CPU: 84.00ms (35.44%), Scheduled: 365.00ms (40.24%), Blocked: 0.00ns (0.00%), Output: 2829 rows (123.33kB)
+       │      Input avg.: 2829.00 rows, Input std.dev.: 0.00%
+       │      user_id := 2:user_id:varchar
+       │      Input: 2829 rows (124.32kB), Filtered: 0.00%, Physical input: 82.08kB, Physical input time: 47.07us, Splits: 1, Splits generation wait time: 801.95ms
+       │      Dynamic filters: 
+       │          - df_373, [ SortedRangeSet[type=varchar, ranges=50, {[09a0a0f6-73b0-4091-b634-c1694f76e388], ..., [f94d6204-6808-493f-9fed-2c43e256a6dc]}] ], collection time=1.46s
+       └─ LocalExchange[partitioning = SINGLE]
+          │   Layout: [user_id_0:varchar, state:varchar]
+          │   Estimates: {rows: 50 (4.02kB), cpu: 0, memory: 0B, network: 0B}
+          │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 165.00ms (1.46%), Output: 50 rows (2.34kB)
+          │   Input avg.: 25.00 rows, Input std.dev.: 12.00%
+          └─ RemoteSource[sourceFragmentIds = [3]]
+                 Layout: [user_id_0:varchar, state:varchar]
+                 CPU: 3.00ms (1.27%), Scheduled: 3.00ms (0.33%), Blocked: 783.00ms (6.91%), Output: 50 rows (2.34kB)
+                 Input avg.: 25.00 rows, Input std.dev.: 12.00%
+
+Fragment 3 [SOURCE]
+    CPU: 18.00ms, Scheduled: 97.29ms, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 50 rows (2.54kB); per task: avg.: 50.00 std.dev.: 0.00, Output: 50 rows (2.54kB)
+    Peak Memory: 3.62kB, Tasks count: 1; per task: max: 3.62kB
+    Output layout: [user_id_0, state]
+    Output partitioning: BROADCAST []
+    TableScan[table = lakehouse:silver.users$data@2511847925106453635]
+        Layout: [user_id_0:varchar, state:varchar]
+        Estimates: {rows: 50 (4.02kB), cpu: 4.02k, memory: 0B, network: 0B}
+        CPU: 17.00ms (7.17%), Scheduled: 97.00ms (10.69%), Blocked: 0.00ns (0.00%), Output: 50 rows (2.54kB)
+        Input avg.: 50.00 rows, Input std.dev.: 0.00%
+        state := 9:state:varchar
+        user_id_0 := 1:user_id:varchar
+        Input: 50 rows (2.54kB), Physical input: 8.65kB, Physical input time: 29.17us, Splits: 1, Splits generation wait time: 289.58ms
+
+
+
+> SELECT query_id, state, date_diff('millisecond', created, coalesce("end", current_timestamp)) AS elapsed_ms, query FROM system.runtime.queries ORDER BY created DESC LIMIT 5
+                      query_id     state  elapsed_ms                                                                                                                                                                                                                    query
+0  20261209_002500_00016_33jfu   RUNNING         -30  \n        SELECT query_id, state, date_diff('millisecond', created, coalesce("end", current_timestamp)) AS elapsed_ms, query\n        FROM system.runtime.queries\n        ORDER BY created DESC\n        LIMIT 5\n    
+1  20261209_002456_00015_33jfu  FINISHED        4388               EXPLAIN ANALYZE\n        SELECT u.state, count(*) AS orders\n        FROM lakehouse.silver.orders AS o\n        JOIN lakehouse.silver.users  AS u ON u.user_id = o.user_id\n        GROUP BY u.state\n    
+2  20261209_002454_00014_33jfu  FINISHED        1694    EXPLAIN (TYPE DISTRIBUTED)\n        SELECT u.state, count(*) AS orders\n        FROM lakehouse.silver.orders AS o\n        JOIN lakehouse.silver.users  AS u ON u.user_id = o.user_id\n        GROUP BY u.state\n    
+3  20261209_002451_00013_33jfu  FINISHED         596                                                                                                                                                                          SELECT * FROM lakehouse.silver."orders$history"
+4  20261209_002450_00012_33jfu  FINISHED         990                                                                                            \n        SELECT file_path, file_format, record_count, file_size_in_bytes\n        FROM lakehouse.silver."orders$files"\n    
+

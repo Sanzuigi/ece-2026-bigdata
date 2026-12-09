@@ -1,0 +1,63 @@
+> SELECT snapshot_id, committed_at, operation, summary['total-data-files'] AS data_files, summary['total-delete-files'] AS delete_files FROM lakehouse.gold."top_products$snapshots" ORDER BY committed_at
+           snapshot_id                  committed_at operation data_files delete_files
+0  3727843136969869237 2026-12-09 00:25:38.542+00:00    append          1            0
+1  1517959432314408689 2026-12-09 00:26:02.607+00:00    delete          0            0
+2  4521316952870942691 2026-12-09 00:26:06.084+00:00    append          1            0
+
+> SELECT file_path, content, record_count, file_size_in_bytes FROM lakehouse.gold."top_products$files"
+                                                                                                                                                          file_path  content  record_count  file_size_in_bytes
+0  s3://user-r-homsi-ece/warehouse/gold/top_products-520402ffe6ca49cf9f5d125268f206a4/data/20261209_002603_00036_33jfu-7889add3-8074-470f-a3b0-ef7c522d831e.parquet        0             6                 760
+
+> ALTER TABLE lakehouse.gold.top_products EXECUTE optimize
+Empty DataFrame
+Columns: [rows]
+Index: []
+
+> SELECT snapshot_id, committed_at, operation, summary['total-data-files'] AS data_files, summary['total-delete-files'] AS delete_files FROM lakehouse.gold."top_products$snapshots" ORDER BY committed_at
+           snapshot_id                  committed_at operation data_files delete_files
+0  3727843136969869237 2026-12-09 00:25:38.542+00:00    append          1            0
+1  1517959432314408689 2026-12-09 00:26:02.607+00:00    delete          0            0
+2  4521316952870942691 2026-12-09 00:26:06.084+00:00    append          1            0
+
+> SELECT file_path, content, record_count, file_size_in_bytes FROM lakehouse.gold."top_products$files"
+                                                                                                                                                          file_path  content  record_count  file_size_in_bytes
+0  s3://user-r-homsi-ece/warehouse/gold/top_products-520402ffe6ca49cf9f5d125268f206a4/data/20261209_002603_00036_33jfu-7889add3-8074-470f-a3b0-ef7c522d831e.parquet        0             6                 760
+
+> SELECT * FROM lakehouse.gold.top_products ORDER BY units_rank
+     product  orders  units  units_rank
+0  croissant     491   1523           1
+1      drink     484   1493           2
+2    brioche     468   1424           3
+3      bread     458   1420           4
+4      donut     462   1390           5
+5     cookie     466   1365           6
+
+> SELECT snapshot_id, committed_at, operation, element_at(summary, 'total-data-files') AS data_files, element_at(summary, 'total-delete-files') AS delete_files, element_at(summary, 'total-records') AS records FROM lakehouse.gold."orders_by_state_month$snapshots" ORDER BY committed_at
+           snapshot_id                  committed_at  operation data_files delete_files records
+0   868611529618567748 2026-12-09 00:25:31.907+00:00     append          1            0      50
+1  5273749012371052871 2026-12-09 00:27:19.832+00:00  overwrite          2            0      51
+
+> SELECT file_path, content, record_count, file_size_in_bytes FROM lakehouse.gold."orders_by_state_month$files"
+                                                                                                                                                                   file_path  content  record_count  file_size_in_bytes
+0  s3://user-r-homsi-ece/warehouse/gold/orders_by_state_month-4cd3972540e4444a9dec72539546d276/data/20261209_002713_00064_33jfu-b52d1149-4a5b-4f74-91e3-d56bfbb4374c.parquet        0             1                 779
+1  s3://user-r-homsi-ece/warehouse/gold/orders_by_state_month-4cd3972540e4444a9dec72539546d276/data/20261209_002522_00019_33jfu-74a3bfaf-15c5-4a7a-9488-d1515d96859f.parquet        0            50                1371
+
+> ALTER TABLE lakehouse.gold.orders_by_state_month EXECUTE optimize
+Empty DataFrame
+Columns: [rows]
+Index: []
+
+> SELECT snapshot_id, committed_at, operation, element_at(summary, 'total-data-files') AS data_files, element_at(summary, 'total-delete-files') AS delete_files, element_at(summary, 'total-records') AS records FROM lakehouse.gold."orders_by_state_month$snapshots" ORDER BY committed_at
+           snapshot_id                  committed_at  operation data_files delete_files records
+0   868611529618567748 2026-12-09 00:25:31.907+00:00     append          1            0      50
+1  5273749012371052871 2026-12-09 00:27:19.832+00:00  overwrite          2            0      51
+2    43735911485788416 2026-12-09 00:29:25.595+00:00    replace          1            0      51
+
+> SELECT file_path, content, record_count, file_size_in_bytes FROM lakehouse.gold."orders_by_state_month$files"
+                                                                                                                                                                   file_path  content  record_count  file_size_in_bytes
+0  s3://user-r-homsi-ece/warehouse/gold/orders_by_state_month-4cd3972540e4444a9dec72539546d276/data/20261209_002924_00085_33jfu-e66c6d50-f21a-4ec8-b11d-969a5a223354.parquet        0            51                1390
+
+> SELECT count(*) AS state_months, sum(orders) AS orders FROM lakehouse.gold.orders_by_state_month
+   state_months  orders
+0            51    2830
+

@@ -1,0 +1,109 @@
+> CREATE OR REPLACE TABLE lakehouse.gold.orders_by_state_month_part WITH (partitioning = ARRAY['month(month)']) AS SELECT * FROM lakehouse.gold.orders_by_state_month
+   rows
+0    51
+
+> SELECT file_path, content, record_count, file_size_in_bytes FROM lakehouse.gold."orders_by_state_month$files"
+                                                                                                                                                                   file_path  content  record_count  file_size_in_bytes
+0  s3://user-r-homsi-ece/warehouse/gold/orders_by_state_month-4cd3972540e4444a9dec72539546d276/data/20261209_002924_00085_33jfu-e66c6d50-f21a-4ec8-b11d-969a5a223354.parquet        0            51                1390
+
+> SELECT file_path, partition, record_count, file_size_in_bytes FROM lakehouse.gold."orders_by_state_month_part$files"
+                                                                                                                                                                                            file_path           partition  record_count  file_size_in_bytes
+0  s3://user-r-homsi-ece/warehouse/gold/orders_by_state_month_part-bb7653b0529f4601999a4e7c17d34550/data/month_month=2020-02/20261209_003039_00089_33jfu-4f93f81e-fb6b-45f5-89ef-c0925f4c7145.parquet  (month_month: 601)            10                 956
+1  s3://user-r-homsi-ece/warehouse/gold/orders_by_state_month_part-bb7653b0529f4601999a4e7c17d34550/data/month_month=2020-03/20261209_003039_00089_33jfu-9114eeda-1f83-40bc-8c30-264c5000690c.parquet  (month_month: 602)            13                 992
+2  s3://user-r-homsi-ece/warehouse/gold/orders_by_state_month_part-bb7653b0529f4601999a4e7c17d34550/data/month_month=2020-01/20261209_003039_00089_33jfu-fdcd5ac7-d126-4b83-a6b3-0b0fd9e6bdc0.parquet  (month_month: 600)            17                1053
+3  s3://user-r-homsi-ece/warehouse/gold/orders_by_state_month_part-bb7653b0529f4601999a4e7c17d34550/data/month_month=2020-04/20261209_003039_00089_33jfu-f2cc61e5-c946-45e4-b47f-3ca530e3a22b.parquet  (month_month: 603)            10                 969
+4  s3://user-r-homsi-ece/warehouse/gold/orders_by_state_month_part-bb7653b0529f4601999a4e7c17d34550/data/month_month=2026-12/20261209_003039_00089_33jfu-6f472513-3edc-4055-b957-8a0e1690612a.parquet  (month_month: 683)             1                 779
+
+month 2020-01-01 00:00:00+00:00
+> EXPLAIN ANALYZE SELECT sum(orders) AS orders FROM lakehouse.gold.orders_by_state_month WHERE month = TIMESTAMP '2020-01-01 00:00:00 UTC'
+Trino version: 480
+Queued: 544.49us, Analysis: 196.69ms, Planning: 174.28ms, Execution: 599.54ms, Finishing: 0.00ns
+Fragment 1 [SINGLE]
+    CPU: 2.00ms, Scheduled: 2.08ms, Blocked 687.14ms (Input: 457.95ms, Output: 0.00ns), Input: 1 row (9B); per task: avg.: 1.00 std.dev.: 0.00, Output: 1 row (9B)
+    Peak Memory: 96B, Tasks count: 1; per task: max: 96B
+    Output layout: [sum]
+    Output partitioning: SINGLE []
+    Aggregate[type = FINAL]
+    │   Layout: [sum:bigint]
+    │   Estimates: {rows: 1 (9B), cpu: 115, memory: 9B, network: 0B}
+    │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 1 row (9B)
+    │   Input avg.: 1.00 rows, Input std.dev.: 0.00%
+    │   sum := sum(sum_0)
+    └─ LocalExchange[partitioning = SINGLE]
+       │   Layout: [sum_0:bigint]
+       │   Estimates: {rows: 13 (115B), cpu: 0, memory: 0B, network: 0B}
+       │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 229.00ms (33.33%), Output: 1 row (9B)
+       │   Input avg.: 0.50 rows, Input std.dev.: 100.00%
+       └─ RemoteSource[sourceFragmentIds = [2]]
+              Layout: [sum_0:bigint]
+              CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 458.00ms (66.67%), Output: 1 row (9B)
+              Input avg.: 0.50 rows, Input std.dev.: 100.00%
+
+Fragment 2 [SOURCE]
+    CPU: 10.01ms, Scheduled: 62.06ms, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 51 rows (1.09kB); per task: avg.: 51.00 std.dev.: 0.00, Output: 1 row (9B)
+    Peak Memory: 96B, Tasks count: 1; per task: max: 96B
+    Output layout: [sum_0]
+    Output partitioning: SINGLE []
+    Aggregate[type = PARTIAL]
+    │   Layout: [sum_0:bigint]
+    │   Estimates: {rows: 13 (115B), cpu: ?, memory: ?, network: ?}
+    │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 1 row (9B)
+    │   Input avg.: 17.00 rows, Input std.dev.: 0.00%
+    │   sum_0 := sum(orders)
+    └─ ScanFilterProject[table = lakehouse:gold.orders_by_state_month$data@43735911485788416, filterPredicate = (month = timestamp(6) with time zone '2020-01-01 00:00:00.000000 UTC')]
+           Layout: [orders:bigint]
+           Estimates: {rows: 51 (459B), cpu: 1.10k, memory: 0B, network: 0B}/{rows: 13 (115B), cpu: 1.10k, memory: 0B, network: 0B}/{rows: 13 (115B), cpu: 115, memory: 0B, network: 0B}
+           CPU: 9.00ms (100.00%), Scheduled: 61.00ms (100.00%), Blocked: 0.00ns (0.00%), Output: 17 rows (153B)
+           Input avg.: 51.00 rows, Input std.dev.: 0.00%
+           month := 2:month:timestamp(6) with time zone
+           orders := 3:orders:bigint
+           Input: 51 rows (1.09kB), Filtered: 66.67%, Physical input: 1.36kB, Physical input time: 20.02us, Splits: 1, Splits generation wait time: 122.33ms
+
+
+
+> EXPLAIN ANALYZE SELECT sum(orders) AS orders FROM lakehouse.gold.orders_by_state_month_part WHERE month = TIMESTAMP '2020-01-01 00:00:00 UTC'
+Trino version: 480
+Queued: 739.81us, Analysis: 313.17ms, Planning: 393.67ms, Execution: 1.19s, Finishing: 0.00ns
+Fragment 1 [SINGLE]
+    CPU: 3.92ms, Scheduled: 36.81ms, Blocked 1.16s (Input: 754.88ms, Output: 0.00ns), Input: 1 row (9B); per task: avg.: 1.00 std.dev.: 0.00, Output: 1 row (9B)
+    Peak Memory: 96B, Tasks count: 1; per task: max: 96B
+    Output layout: [sum]
+    Output partitioning: SINGLE []
+    Aggregate[type = FINAL]
+    │   Layout: [sum:bigint]
+    │   Estimates: {rows: 1 (9B), cpu: 153, memory: 9B, network: 0B}
+    │   CPU: 1.00ms (3.45%), Scheduled: 33.00ms (16.67%), Blocked: 0.00ns (0.00%), Output: 1 row (9B)
+    │   Input avg.: 1.00 rows, Input std.dev.: 0.00%
+    │   sum := sum(sum_0)
+    └─ LocalExchange[partitioning = SINGLE]
+       │   Layout: [sum_0:bigint]
+       │   Estimates: {rows: 17 (153B), cpu: 0, memory: 0B, network: 0B}
+       │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 410.00ms (35.19%), Output: 1 row (9B)
+       │   Input avg.: 0.50 rows, Input std.dev.: 100.00%
+       └─ RemoteSource[sourceFragmentIds = [2]]
+              Layout: [sum_0:bigint]
+              CPU: 1.00ms (3.45%), Scheduled: 1.00ms (0.51%), Blocked: 755.00ms (64.81%), Output: 1 row (9B)
+              Input avg.: 0.50 rows, Input std.dev.: 100.00%
+
+Fragment 2 [SOURCE]
+    CPU: 27.93ms, Scheduled: 165.08ms, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 17 rows (374B); per task: avg.: 17.00 std.dev.: 0.00, Output: 1 row (9B)
+    Peak Memory: 96B, Tasks count: 1; per task: max: 96B
+    Output layout: [sum_0]
+    Output partitioning: SINGLE []
+    Aggregate[type = PARTIAL]
+    │   Layout: [sum_0:bigint]
+    │   Estimates: {rows: 17 (153B), cpu: ?, memory: ?, network: ?}
+    │   CPU: 1.00ms (3.45%), Scheduled: 1.00ms (0.51%), Blocked: 0.00ns (0.00%), Output: 1 row (9B)
+    │   Input avg.: 17.00 rows, Input std.dev.: 0.00%
+    │   sum_0 := sum(orders)
+    └─ ScanFilterProject[table = lakehouse:gold.orders_by_state_month_part$data@3847031543049818645, filterPredicate = (month = timestamp(6) with time zone '2020-01-01 00:00:00.000000 UTC')]
+           Layout: [orders:bigint]
+           Estimates: {rows: 17 (153B), cpu: 374, memory: 0B, network: 0B}/{rows: 17 (153B), cpu: 374, memory: 0B, network: 0B}/{rows: 17 (153B), cpu: 153, memory: 0B, network: 0B}
+           CPU: 26.00ms (89.66%), Scheduled: 163.00ms (82.32%), Blocked: 0.00ns (0.00%), Output: 17 rows (153B)
+           Input avg.: 17.00 rows, Input std.dev.: 0.00%
+           month := 2:month:timestamp(6) with time zone
+           orders := 3:orders:bigint
+           Input: 17 rows (374B), Filtered: 0.00%, Physical input: 1.03kB, Physical input time: 38.56us, Splits: 1, Splits generation wait time: 231.13ms
+
+
+

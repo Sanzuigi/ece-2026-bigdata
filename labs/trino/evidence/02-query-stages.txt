@@ -1,0 +1,5 @@
+> curl -H 'X-Trino-User: user-r-homsi-ece' http://trino:8080/v1/query/20261209_003141_00095_33jfu
+query: 20261209_003141_00095_33jfu  state: FINISHED  elapsed: 1.59s
+stage 20261209_003141_00095_33jfu.0  state: FINISHED  tasks: 1  input rows: 38  output rows: 37  fragment partitioning: {"@type":"system:io.trino.sql.planner.SystemPartitioningHandle","partitioning":"FIXED","function":"HASH"}
+stage 20261209_003141_00095_33jfu.1  state: FINISHED  tasks: 1  input rows: 2880  output rows: 38  fragment partitioning: {"@type":"system:io.trino.sql.planner.SystemPartitioningHandle","partitioning":"SOURCE","function":"UNKNOWN"}
+stage 20261209_003141_00095_33jfu.2  state: FINISHED  tasks: 1  input rows: 50  output rows: 50  fragment partitioning: {"@type":"system:io.trino.sql.planner.SystemPartitioningHandle","partitioning":"SOURCE","function":"UNKNOWN"}
