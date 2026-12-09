@@ -13,9 +13,9 @@ This project contains my work for the uv, S3, DuckDB, dbt, Spark RDD, Spark Data
 - [Spark RDD: partitions, shuffles, joins and exercises](labs/lab-05-spark-rdd.md)
 - [Spark DataFrame: silver, Parquet, Iceberg and exercises](labs/lab-06-spark-dataframe.md)
 - [Iceberg: snapshots, time travel and schema evolution](labs/lab-07-iceberg.md)
-- [Hop: bronze to silver in a container and on Kubernetes](labs/lab-08-hop.md)
-- [Polaris: REST catalog, registration and access control on the Iceberg tables](labs/lab-09-polaris.md)
-- [Trino: gold layer and star schema on the Polaris catalog](labs/lab-10-trino.md)
+- [Polaris: REST catalog, registration and access control on the Iceberg tables](labs/lab-08-polaris.md)
+- [Trino: gold layer and star schema on the Polaris catalog](labs/lab-09-trino.md)
+- [Hop: bronze to silver in a container and on Kubernetes](labs/lab-10-hop.md)
 
 ## Usage
 

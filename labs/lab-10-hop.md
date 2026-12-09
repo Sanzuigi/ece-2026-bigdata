@@ -84,4 +84,4 @@ The differences are in what comes in addition. In Hop, the rejected rows are wri
 
 When I did the Hop lab, the Polaris lab was not done yet. I deployed Polaris 1.8.0 with its PostgreSQL chart from November 15th. The first attempts could not reach the Kubernetes API (`connection refused`, then a TLS handshake timeout), and the deployment came up on the 16th. On the 17th, the Spark job through the Polaris REST catalog failed with a 403: the access key used by Polaris did not exist anymore on S3, because the Onyxia credentials are temporary. The logs of these attempts, the state of the cluster and the quota are kept in [labs/polaris/evidence/first-attempt](polaris/evidence/first-attempt).
 
-To make room for Hop Web, Polaris and PostgreSQL were scaled to 0 at the end of this lab. The namespace was cleaned afterwards, so I deployed Polaris again from scratch for the [Polaris lab](lab-09-polaris.md).
+To make room for Hop Web, Polaris and PostgreSQL were scaled to 0 at the end of this lab. The namespace was cleaned afterwards, so I deployed Polaris again from scratch for the [Polaris lab](lab-08-polaris.md).

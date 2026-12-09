@@ -6,7 +6,7 @@ Roy Homsi, Big Data Framework
 
 ## Environment
 
-The Trino module has three labs: the deployment of Trino with its Helm chart, the gold layer built from the silver tables, and the star schema. Trino reads the Iceberg tables through Polaris, so I kept the Polaris and PostgreSQL deployment of the [Polaris lab](lab-09-polaris.md) running and only changed the VSCode service. I patched its statefulset with the limits of the Trino lab, 2 CPU and 2000Mi instead of 2500Mi, which leaves enough memory in the quota for the Trino coordinator.
+The Trino module has three labs: the deployment of Trino with its Helm chart, the gold layer built from the silver tables, and the star schema. Trino reads the Iceberg tables through Polaris, so I kept the Polaris and PostgreSQL deployment of the [Polaris lab](lab-08-polaris.md) running and only changed the VSCode service. I patched its statefulset with the limits of the Trino lab, 2 CPU and 2000Mi instead of 2500Mi, which leaves enough memory in the quota for the Trino coordinator.
 
 Restarting the service resets everything in `/home/onyxia` except the `work` volume. Before the patch, I copied the AWS profile and the Polaris credentials file into the `work` volume, outside the repository, and put them back after the restart. The S3 credentials were still valid, so the `polaris-s3` secret did not need the refresh of the Polaris help page.
 
